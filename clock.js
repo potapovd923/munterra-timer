@@ -28,23 +28,35 @@ function tick(){
 }
 
 // HTTP Date is rounded to seconds. Keep accurate local clocks untouched.
-// Only use a fresh, fast response from the site serving this timer.
+// Pages may cache the file while its edge supplies a fresh Date on every response.
+async function sampleTime(signal){
+  const url = new URL(location.href);
+  const start = Date.now();
+  url.searchParams.set('_clock',start);
+  const response = await fetch(url,{method:'HEAD',cache:'no-store',mode:'same-origin',signal});
+  const end = Date.now();
+  const stamp = Date.parse(response.headers.get('Date'));
+  if(!response.ok || !Number.isFinite(stamp) || end-start>1500 || end<start) return null;
+  return {stamp, midpoint:(start+end)/2, cached:Number(response.headers.get('Age'))>0};
+}
 let syncing = false;
 async function syncClock(){
   if(!/^https?:$/.test(location.protocol) || syncing) return;
   syncing = true;
   const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(), 4000);
+  const timeout = setTimeout(()=>controller.abort(), 5000);
   try{
-    const url = new URL(location.href);
-    const start = Date.now();
-    url.searchParams.set('_clock',start);
-    const response = await fetch(url,{method:'HEAD',cache:'no-store',mode:'same-origin',signal:controller.signal});
-    const end = Date.now();
-    const stamp = Date.parse(response.headers.get('Date'));
-    if(!response.ok || !Number.isFinite(stamp) || Number(response.headers.get('Age'))>0 ||
-       end-start>1500 || end<start) return;
-    const estimate = stamp + 500 - (start+end)/2;
+    let sample = await sampleTime(controller.signal);
+    if(!sample) return;
+    if(sample.cached){
+      // Reject a frozen Date header, even if the cached content is otherwise valid.
+      await new Promise(resolve=>setTimeout(resolve,1200));
+      const next = await sampleTime(controller.signal);
+      if(!next || next.stamp<=sample.stamp ||
+         Math.abs((next.stamp-sample.stamp)-(next.midpoint-sample.midpoint))>1100) return;
+      sample = next;
+    }
+    const estimate = sample.stamp + 500 - sample.midpoint;
     if(Math.abs(estimate) <= 1000) correction = 0;
     else if(Math.abs(estimate-correction)>1000) correction = estimate;
     tick();
@@ -65,3 +77,4 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshClock();
 });
 window.addEventListener('pageshow', event=>{if(event.persisted) refreshClock()});
+
