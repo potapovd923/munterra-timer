@@ -1,0 +1,68 @@
+@font-face{font-family:Munterra;src:url(munterra-munterra_regular.woff2) format("woff2")}
+body{margin:0;overflow:hidden;background:black;color:white;font:64px/1 Munterra,Arial,sans-serif;user-select:none}
+#scene{position:fixed;inset:0;isolation:isolate;overflow:hidden}
+.forest{position:absolute;left:50%;top:50%;width:var(--height);height:var(--width);object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;text-align:center;transform:translate(-50%,-50%) scale(var(--content))}
+
+h1,footer,section{position:absolute;width:100%;margin:0;display:flex;align-items:center;justify-content:center}
+h1,strong,b,i{font:inherit}
+h1{top:372px}
+section{top:460px;align-items:flex-start;gap:64px;font-size:230px}
+section div{display:grid;grid-template-columns:100%;width:212px;justify-items:center;gap:12px}
+b,i{background:linear-gradient(91deg,#ffe39a,#ffb16a 102.58%);background-clip:text;color:transparent}
+span{font-size:30px}
+footer{top:var(--year-y);gap:32px}
+.branches{position:absolute;left:0;top:0;width:var(--frame-w);height:var(--frame-h);transform-origin:0 0;transform:scale(var(--frame));perspective:2200px;transform-style:preserve-3d}
+.branches img{position:absolute;width:988.729px;filter:blur(2.5px);transform:translate(-50%,-50%) rotate(var(--angle)) scaleY(var(--flip,1));animation:breeze var(--period) ease-in-out infinite alternate}
+.nw{left:196.727px;top:45.727px;--angle:-9.72deg;--period:6.7s}
+.sw{left:74.203px;top:calc(100% + 76.203px);--angle:-34.85deg;--period:8.2s;--dir:-1}
+.se{left:calc(100% - 7.55px);top:calc(100% + 59.45px);--angle:-159.65deg;--flip:-1;--period:7.3s}
+.branches .ne{left:calc(100% - 60.21px);top:20.79px;width:1278.52px;--angle:-4.53deg;--period:9s;--dir:-1}
+@keyframes breeze{
+ from{translate:0 0 0;rotate:0deg}
+ to{translate:calc(var(--dir,1)*9px) 7.5px 19px;rotate:calc(var(--dir,1)*1.95deg)}
+}
+.jewel{position:absolute;left:50%;top:var(--star-y);transform:translate(-50%,-50%) scale(var(--star-size));width:244px;height:244px;perspective:780px}
+.star{position:absolute;left:33.555px;top:16.526px;width:176.53px;height:203.132px;transform-style:preserve-3d;transform:rotate(-8.18deg);animation:turn 11s ease-in-out infinite}
+.facet{position:absolute;inset:0;overflow:hidden}.facet img,.facet:first-child:after{position:absolute;width:144.27%;height:175.87%;left:-6.18%;top:-35.29%}
+.facet:first-child:after{content:"";mask:url(gold.png) center/100% 100%;background:linear-gradient(115deg,transparent 39%,#fff5cb99 50%,transparent 61%) 100% 0/300% 100%;animation:shine 5.5s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:0 0}}
+@keyframes turn{
+  0%,100%{transform:rotate(-8.18deg)}
+  30%{transform:rotate(-3deg) rotateY(24deg) rotateX(-9deg)}
+  75%{transform:rotate(-14deg) rotateY(-27deg) rotateX(10deg)}
+}
+#weather{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.done section{display:none}
+.done h1{top:475px;font-size:120px}
+@media(prefers-reduced-motion:reduce){.branches img,.star,.facet:first-child:after{animation:none}}
+
+section div:first-child{width:362px}
+section div:last-child{width:197px}
+section i{width:42px}
+section.long div:first-child{width:485px}
+section.short div:first-child{width:245px}
+.facet:not(:first-child){filter:brightness(.63) saturate(1.7)}
+@media(orientation:portrait){
+ .forest{width:100%;height:100%;transform:translate(-50%,-50%)}
+ h1{font-size:72px;top:340px}
+ span{font-size:39px}
+ footer{font-size:76px}
+}
+@media(max-aspect-ratio:2/3){
+ h1{top:300px;font-size:78px}
+ span{font-size:44px}
+ section div{gap:26px}
+ footer{font-size:84px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ span{font-size:38px}
+}
+
+/* Bloom follows the alpha of the lettering and the moving gold surface. */
+b,i{
+ filter:drop-shadow(0 0 7px #ffcf7838) drop-shadow(0 0 24px #ffaf523d) drop-shadow(0 0 58px #ffac4f45);
+}
+.jewel{
+ filter:drop-shadow(0 0 5px #ffe19760) drop-shadow(0 0 18px #ffbf595e) drop-shadow(0 0 48px #ffad4e70);
+}
