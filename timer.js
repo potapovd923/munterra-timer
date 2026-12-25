@@ -63,9 +63,8 @@ function resize(){
   const layout={
     width:w+'px',height:h+'px',content,frame,
     'frame-w':w/frame+'px','frame-h':h/frame+'px',
-    'star-size':Math.min(w/920,h/1080),
-    'star-y':(h/2-345*content-extra*.15)+'px',
-    'year-y':(932+extra*.14/content)+'px'
+    'star-size':Math.min(w/920,h/1080)*196/244,
+    'star-y':(h/2-362*content-extra*.15)+'px'
   };
   for(const [name,value] of Object.entries(layout)) scene.style.setProperty('--'+name,value);
 }

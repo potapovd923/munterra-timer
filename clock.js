@@ -16,13 +16,13 @@ function tick(){
     return;
   }
   title.textContent = countdownTitle;
-  const values = [Math.floor(left/3600), Math.floor(left/60)%60, left%60];
+  const values = [Math.floor(left/86400), Math.floor(left/3600)%24, Math.floor(left/60)%60, left%60];
   values.forEach((v,i)=>{
-    const s = String(v).padStart(2,'0');
+    const s = String(v).padStart(i===0?1:2,'0');
     const field = fields[i];
     if(field.textContent===s) return;
     field.textContent=s;
-    if(i===0) field.closest('section').className=s.length===4?'long':s.length===2?'short':'';
+    if(i===0) field.closest('section').className=s.length===3?'long':s.length===2?'double':'';
   });
   nextTick = setTimeout(tick, remaining - (left-1)*1000 + 2);
 }
@@ -77,4 +77,3 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) refreshClock();
 });
 window.addEventListener('pageshow', event=>{if(event.persisted) refreshClock()});
-

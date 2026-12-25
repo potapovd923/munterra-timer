@@ -4,14 +4,14 @@ body{margin:0;overflow:hidden;background:black;color:white;font:64px/1 Munterra,
 .forest{position:absolute;left:50%;top:50%;width:var(--height);height:var(--width);object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
 main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;text-align:center;transform:translate(-50%,-50%) scale(var(--content))}
 
-h1,footer,section{position:absolute;width:100%;margin:0;display:flex;align-items:center;justify-content:center}
+h1,footer,section{width:100%;margin:0;display:flex;align-items:center;justify-content:center}
 h1,strong,b,i{font:inherit}
-h1{top:372px}
-section{top:460px;align-items:flex-start;gap:64px;font-size:230px}
+h1{margin-top:311px}
+section{margin-top:23px;align-items:flex-start;gap:48px;font-size:230px}
 section div{display:grid;grid-template-columns:100%;width:212px;justify-items:center;gap:12px}
 b,i{background:linear-gradient(91deg,#ffe39a,#ffb16a 102.58%);background-clip:text;color:transparent}
 span{font-size:30px}
-footer{top:var(--year-y);gap:32px}
+footer{margin-top:35px;gap:32px}
 .branches{position:absolute;left:0;top:0;width:var(--frame-w);height:var(--frame-h);transform-origin:0 0;transform:scale(var(--frame));perspective:2200px;transform-style:preserve-3d}
 .branches img{position:absolute;width:988.729px;filter:blur(2.5px);transform:translate(-50%,-50%) rotate(var(--angle)) scaleY(var(--flip,1));animation:breeze var(--period) ease-in-out infinite alternate}
 .nw{left:196.727px;top:45.727px;--angle:-9.72deg;--period:6.7s}
@@ -34,23 +34,24 @@ footer{top:var(--year-y);gap:32px}
 }
 #weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .done section{display:none}
-.done h1{top:475px;font-size:120px}
+.done h1{margin-top:475px;font-size:120px}
 @media(prefers-reduced-motion:reduce){.branches img,.star,.facet:first-child:after{animation:none}}
 
-section div:first-child{width:362px}
+section div:first-child{width:120px}
+section div:nth-child(3){width:208px}
 section div:last-child{width:197px}
 section i{width:42px}
-section.long div:first-child{width:485px}
-section.short div:first-child{width:245px}
+section.long div:first-child{width:362px}
+section.double div:first-child{width:245px}
 .facet:not(:first-child){filter:brightness(.63) saturate(1.7)}
 @container (orientation:portrait){
  .forest{width:100%;height:100%;transform:translate(-50%,-50%)}
- h1{font-size:72px;top:340px}
+ h1{font-size:72px}
  span{font-size:39px}
  footer{font-size:76px}
 }
 @container (max-aspect-ratio:2/3){
- h1{top:300px;font-size:78px}
+ h1{font-size:78px}
  span{font-size:44px}
  section div{gap:26px}
  footer{font-size:84px}
