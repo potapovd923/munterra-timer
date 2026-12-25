@@ -1,4 +1,5 @@
-document.addEventListener('dblclick',()=>{
+document.addEventListener('dblclick',event=>{
+  if(event.target.closest('#handles')) return;
   if(document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen?.();
 });
@@ -49,7 +50,8 @@ const flakes=Array.from({length:205},()=>{
 const scene=document.querySelector('#scene');
 let w,h,scale;
 function resize(){
-  w=innerWidth;h=innerHeight;
+  w=scene.clientWidth;h=scene.clientHeight;
+  if(!w || !h) return;
   const dpi=Math.min(devicePixelRatio,2);
   weather.width=w*dpi;weather.height=h*dpi;
   air.scale(dpi,dpi);
@@ -68,6 +70,13 @@ function resize(){
   for(const [name,value] of Object.entries(layout)) scene.style.setProperty('--'+name,value);
 }
 resize();
+const boundsObserver=new ResizeObserver(()=>{
+  if(w!==scene.clientWidth || h!==scene.clientHeight){
+    resize();
+    draw(performance.now()/1000);
+  }
+});
+boundsObserver.observe(scene);
 addEventListener('resize',resize);
 function draw(t){
   air.clearRect(0,0,w,h);

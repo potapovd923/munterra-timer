@@ -1,6 +1,6 @@
 @font-face{font-family:Munterra;src:url(munterra-munterra_regular.woff2) format("woff2")}
 body{margin:0;overflow:hidden;background:black;color:white;font:64px/1 Munterra,Arial,sans-serif;user-select:none}
-#scene{position:fixed;inset:0;isolation:isolate;overflow:hidden}
+#scene{position:absolute;inset:0;isolation:isolate;overflow:hidden}
 .forest{position:absolute;left:50%;top:50%;width:var(--height);height:var(--width);object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
 main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;text-align:center;transform:translate(-50%,-50%) scale(var(--content))}
 
@@ -32,7 +32,7 @@ footer{top:var(--year-y);gap:32px}
   30%{transform:rotate(-3deg) rotateY(24deg) rotateX(-9deg)}
   75%{transform:rotate(-14deg) rotateY(-27deg) rotateX(10deg)}
 }
-#weather{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .done section{display:none}
 .done h1{top:475px;font-size:120px}
 @media(prefers-reduced-motion:reduce){.branches img,.star,.facet:first-child:after{animation:none}}
@@ -43,19 +43,19 @@ section i{width:42px}
 section.long div:first-child{width:485px}
 section.short div:first-child{width:245px}
 .facet:not(:first-child){filter:brightness(.63) saturate(1.7)}
-@media(orientation:portrait){
+@container (orientation:portrait){
  .forest{width:100%;height:100%;transform:translate(-50%,-50%)}
  h1{font-size:72px;top:340px}
  span{font-size:39px}
  footer{font-size:76px}
 }
-@media(max-aspect-ratio:2/3){
+@container (max-aspect-ratio:2/3){
  h1{top:300px;font-size:78px}
  span{font-size:44px}
  section div{gap:26px}
  footer{font-size:84px}
 }
-@media(max-height:500px) and (orientation:landscape){
+@container (max-height:500px) and (orientation:landscape){
  span{font-size:38px}
 }
 
@@ -66,3 +66,31 @@ b,i{
 .jewel{
  filter:drop-shadow(0 0 5px #ffe19760) drop-shadow(0 0 18px #ffbf595e) drop-shadow(0 0 48px #ffad4e70);
 }
+
+html,body{height:100%;background:#000}
+#projection,#handles{position:fixed;inset:var(--top,0) var(--right,0) var(--bottom,0) var(--left,0)}
+#projection{container-type:size;overflow:hidden}
+#handles{pointer-events:none;opacity:0;transition:opacity .16s;--length:clamp(62px,8vmin,180px);--thickness:clamp(8px,.86vmin,18px)}
+#handles.visible{opacity:1}
+#handles button{
+ position:absolute;display:grid;place-items:center;appearance:none;border:0;
+ background:none;padding:0;touch-action:none;transform:translate(-50%,-50%);
+}
+#handles.visible button{pointer-events:auto}
+#handles button::after{
+ content:"";width:var(--length);height:var(--thickness);border-radius:100px;
+ background:#070707e6;border:clamp(1px,.07vmin,2px) solid #fff;box-shadow:0 1px 5px #000a;
+}
+#handles [data-edge=left],#handles [data-edge=right]{
+ width:44px;height:calc(var(--length) + 24px);top:50%;cursor:ew-resize
+}
+#handles [data-edge=left]::after,#handles [data-edge=right]::after{width:var(--thickness);height:var(--length)}
+#handles [data-edge=top],#handles [data-edge=bottom]{
+ width:calc(var(--length) + 24px);height:44px;left:50%;cursor:ns-resize
+}
+[data-edge=left]{left:max(0px,calc(10px - var(--left-px)))}
+[data-edge=right]{left:calc(100% - max(0px,10px - var(--right-px)))}
+[data-edge=top]{top:max(0px,calc(10px - var(--top-px)))}
+[data-edge=bottom]{top:calc(100% - max(0px,10px - var(--bottom-px)))}
+#handles button:is(:hover,:active,:focus-visible)::after{background:#ffcf80;border-color:#fff7e2}
+html.idle,html.idle *{cursor:none!important}
